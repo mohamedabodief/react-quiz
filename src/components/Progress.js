@@ -1,11 +1,20 @@
-function Progress({ index, numberOfQuestions, points, maxPossiblePoints, answer }) {
+import { useQuiz } from '../contexts/QuizContext';
+
+function Progress() {
+  const { index, numberOfQuestions, points, maxPossiblePoints, answer } =
+    useQuiz();
   return (
     <header className="progress">
-      <progress max={numberOfQuestions} value={index + Number(answer !== null)} />
+      <progress
+        max={numberOfQuestions}
+        value={index + Number(answer !== null)}
+      />
       <p>
         Question {index + 1} / {numberOfQuestions}
       </p>
-      <p>Points: {points} / {maxPossiblePoints}</p>
+      <p>
+        Points: {points} / {maxPossiblePoints}
+      </p>
     </header>
   );
 }

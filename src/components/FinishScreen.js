@@ -1,4 +1,7 @@
-function FinishScreen({ points, maxPossiblePoints , highscore , dispatch}) {
+import { useQuiz } from "../contexts/QuizContext";
+
+function FinishScreen() {
+  const { points, highscore, dispatch, maxPossiblePoints } = useQuiz();
   const precentage = (points / maxPossiblePoints) * 100;
 
   let emoji;
@@ -10,11 +13,17 @@ function FinishScreen({ points, maxPossiblePoints , highscore , dispatch}) {
 
   return (
     <>
-    <p className="result">
-     <span>{emoji}</span> You scored {points} out of {maxPossiblePoints} ({Math.ceil(precentage)}%)
-    </p>
-    <p className="highscore">Highscore: {highscore}</p>
-    <button className="btn btn-ui" onClick={() => dispatch({ type: 'restart' })}>Restart Quiz</button>
+      <p className="result">
+        <span>{emoji}</span> You scored {points} out of {maxPossiblePoints} (
+        {Math.ceil(precentage)}%)
+      </p>
+      <p className="highscore">Highscore: {highscore}</p>
+      <button
+        className="btn btn-ui"
+        onClick={() => dispatch({ type: 'restart' })}
+      >
+        Restart Quiz
+      </button>
     </>
   );
 }

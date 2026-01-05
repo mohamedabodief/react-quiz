@@ -1,6 +1,9 @@
+import { useQuiz } from '../contexts/QuizContext';
 import Options from './Options';
 
-function Question({ question , dispatch , answer }) {
+function Question() {
+  const { questions, answer, dispatch, index } = useQuiz();
+  const question = questions[index];
   return (
     <div className="question">
       <h4>{question.question}</h4>
